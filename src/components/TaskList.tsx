@@ -27,57 +27,35 @@ export interface TaskListProps {
 // 4. Implement the filter feature
 
 function TaskList({ tasks, onStatusChange, onDelete }: TaskListProps) {
-  const [filteredTasks, setFilteredTasks] = useState<Task[]>(tasks);
-  
-  //
-  const onFilterChange = (filters: {
+  // Local filter state
+  const [filters, setFilters] = useState<{
     status?: TaskStatus;
     priority?: "low" | "medium" | "high";
-  }) => {
-    console.log(filters);
-    
-    const results = tasks.filter((task) => {
-      if (filters.status && filters.priority) {
-        return (
-          task.status === filters.status && task.priority == filters.priority
-        );
-      }
+  }>({});
 
-      if (filters.status) {
-        return task.status === filters.status;
-      }
-
-      if (filters.priority) {
-        return task.priority === filters.priority;
-      }
-
-      if (!filters.status && !filters.priority) {
-        return true;
-      }
-    });
-
-    console.log(results);
-    setFilteredTasks(results);
-    return results;
-  };
-  
+  // Filter and sort by dueDate (oldest first)
+  const filtered = tasks
+    .filter(task =>
+      (filters.status ? task.status === filters.status : true) &&
+      (filters.priority ? task.priority === filters.priority : true)
+    )
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 
   return (
-    <div className="w-[50%] h-full">
-      {/* <h2 className="text-4xl mb-10">Task List</h2> */}
-
-      <TaskFilter onFilterChange={onFilterChange}/>
-        
-
-      {filteredTasks.map((task) => (
-        <TaskItem
-          task={task}
-          key={task.id}
-          onStatusChange={onStatusChange}
-          onDelete={onDelete}
-        />
-       
-      ))}
+    <div className="w-full max-w-lg mx-auto">
+      <TaskFilter onFilterChange={setFilters} />
+      {filtered.length === 0 ? (
+        <div className="text-gray-400 text-center my-10">No tasks found.</div>
+      ) : (
+        filtered.map(task => (
+          <TaskItem
+            key={task.id}
+            task={task}
+            onStatusChange={onStatusChange}
+            onDelete={onDelete}
+          />
+        ))
+      )}
     </div>
   );
 }
