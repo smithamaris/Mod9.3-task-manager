@@ -33,15 +33,17 @@ function TaskItem({ task, onStatusChange, onDelete }: TaskItemProps) {
 
 
   return (
-    <div className="mb-5  grid grid-cols-2">
-      <div className="flex flex-col gap-2">
-        <div className="text-xl font-semibold">{task.title}</div>
+    
+    <div className="mb-5 grid grid-cols-2 ">
+      <div className="flex flex-col gap-2 "> 
+        <div className="text-xl font-semibold ">{task.title}</div> 
         <div>{task.description}</div>
         <div>
           Status:{" "}
           <span className={statusStyles[task.status]}>{task.status}</span>
         </div>
         <div>
+    
           Priority:{" "}
           <span className={priorityStyles[task.priority]}>{task.priority}</span>
         </div>
